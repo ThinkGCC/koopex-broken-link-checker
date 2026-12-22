@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "name": "website-broken-links-redirect-checker",
+  "title": "Website Broken Links & Redirect Checker",
+  "description": "Fast HTTP crawler that finds broken links (404/5xx), redirect chains, and anchor text locations across websites and Shopify stores.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "ts-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Link Health Report",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "sourcePageUrl",
+              "targetUrl",
+              "anchorText",
+              "status",
+              "httpCode",
+              "isExternal",
+              "redirectedTo"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}

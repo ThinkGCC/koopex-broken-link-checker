@@ -1,0 +1,26 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Broken Links Audit Output",
+  "description": "Links to broken link, redirect, and SEO health reports.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Overview Table",
+      "description": "Source page, target URL, anchor text, HTTP status, and redirect destination.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "results": {
+      "type": "string",
+      "title": "Full Dataset (JSON)",
+      "description": "Complete JSON link audit.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true&format=json"
+    },
+    "downloadCsv": {
+      "type": "string",
+      "title": "Download CSV",
+      "description": "CSV export for SEO teams and spreadsheets.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true&format=csv"
+    }
+  }
+}

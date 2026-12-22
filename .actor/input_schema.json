@@ -1,0 +1,51 @@
+{
+  "title": "Broken Links Checker Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Website URLs to crawl and check for broken links (404/5xx) and redirects.",
+      "editor": "stringList",
+      "prefill": ["https://koopex-trust-badges-production.up.railway.app/showcase"]
+    },
+    "maxPages": {
+      "title": "Max Pages to Crawl",
+      "type": "integer",
+      "description": "Maximum number of internal pages to scan (1-200).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "checkExternalLinks": {
+      "title": "Check External Links",
+      "type": "boolean",
+      "description": "Also verify HTTP status of external outbound links.",
+      "default": true
+    },
+    "onlyBrokenOrRedirected": {
+      "title": "Report Only Broken or Redirected Links",
+      "type": "boolean",
+      "description": "When enabled, dataset contains only broken (4xx/5xx/error) and redirected links to save credits.",
+      "default": false
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum parallel HTTP checks (1-20).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Timeout per request in milliseconds (2000-30000).",
+      "default": 10000,
+      "minimum": 2000,
+      "maximum": 30000
+    }
+  },
+  "required": ["startUrls"]
+}
